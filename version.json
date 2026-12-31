@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
-  "url": "https://github.com/WHLin-bot/digimon-pendulum-color-release/releases/download/v1.0.0/DigimonPendulumColor.ino.bin",
-  "notes": "Digimon Pendulum COLOR v1.0.0 (10 Versions, 315 Full-Color Digimon, 28 Official Day/Dusk/Night BGs)"
+  "version": "1.0.1",
+  "url": "https://github.com/WHLin-bot/digimon-pendulum-color-release/releases/download/v1.0.1/DigimonPendulumColor.ino.bin",
+  "notes": "Fix 1ms shake underflow, align x0=116 sprite grid for V6/V7/GDZ/GHD, fix Adult stage detection, full-color album"
 }
