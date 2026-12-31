@@ -1,5 +1,5 @@
 {
-  "version": "1.1.1",
-  "url": "https://github.com/WHLin-bot/digimon-pendulum-color-release/releases/download/v1.1.1/DigimonPendulumColor.ino.bin",
-  "notes": "Authentic fullscreen 240x240 official BGs + 1:1 Pendulum COLOR translucent floating 8 icons"
+  "version": "1.2.0",
+  "url": "https://github.com/WHLin-bot/digimon-pendulum-color-release/releases/download/v1.2.0/DigimonPendulumColor.ino.bin",
+  "notes": "Authentic Pendulum COLOR READY/COUNT 3-color shake, 5-shot training, 5 pixel attack styles + hit sparks, retro light status/clock/grave UI"
 }

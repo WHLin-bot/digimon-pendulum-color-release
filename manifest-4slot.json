@@ -1,6 +1,6 @@
 {
   "name": "Chain Captain 16MB 四槽整合系統 (OS + 黑白機 + 搖擺機 COLOR)",
-  "version": "OS 2.2.0 / V-Pet 2.1.5 / Pendulum COLOR 1.1.1",
+  "version": "OS 2.2.0 / V-Pet 2.1.5 / Pendulum COLOR 1.2.0",
   "new_install_prompt_erase": true,
   "builds": [
     {
