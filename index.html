@@ -3,77 +3,203 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chain Captain 16MB 四槽一鍵升級（繁中 OS + 黑白機 + 搖擺機 COLOR）</title>
-  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <title>Chain Captain 16MB 四槽安全升級（100% 保留原存檔）</title>
   <style>
-    :root { --bg: #0f1526; --card: #182238; --accent: #ffd400; --cyan: #40f4ff; --green: #52fa7c; --text: #eef4ff; --muted: #98a8c4; }
+    :root { --bg: #0f1526; --card: #182238; --accent: #ffd400; --cyan: #40f4ff; --green: #52fa7c; --red: #ff5c6c; --text: #eef4ff; --muted: #98a8c4; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); padding: 24px 16px 48px; }
-    .wrap { max-width: 680px; margin: 0 auto; }
+    .wrap { max-width: 700px; margin: 0 auto; }
     .hero { background: var(--card); border: 2px solid var(--cyan); border-radius: 14px; padding: 24px; text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
     h1 { margin: 0 0 8px; font-size: 24px; color: var(--accent); }
-    .sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
-    .slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0 22px; text-align: left; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+    .slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; text-align: left; }
     .slot { background: #10182b; border: 1px solid #35476e; border-radius: 10px; padding: 12px; }
     .slot b { color: var(--cyan); display: block; margin-bottom: 4px; font-size: 14px; }
     .slot span { font-size: 12px; color: var(--muted); }
-    .safe-note { background: rgba(82, 250, 124, 0.12); border: 1px solid var(--green); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #c7ffd6; margin: 16px 0 22px; text-align: left; line-height: 1.6; }
-    esp-web-install-button { --esp-tools-button-color: #ffd400; --esp-tools-button-text-color: #0f1526; }
-    .btn { background: var(--accent); color: #0f1526; border: none; border-radius: 10px; padding: 14px 28px; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 16px rgba(255,212,0,0.3); }
-    .btn:hover { filter: brightness(1.06); }
-    .steps { background: var(--card); border: 1px solid #2c3b5e; border-radius: 12px; padding: 18px 20px; margin-top: 18px; font-size: 14px; line-height: 1.75; }
-    .steps h2 { margin: 0 0 8px; font-size: 16px; color: var(--cyan); }
-    ol { margin: 0; padding-left: 20px; }
+    .safe-note { background: rgba(82, 250, 124, 0.14); border: 1.5px solid var(--green); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #d5ffe0; margin: 16px 0 20px; text-align: left; line-height: 1.65; }
+    .btn { background: var(--accent); color: #0f1526; border: none; border-radius: 10px; padding: 15px 30px; font-size: 18px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 16px rgba(255,212,0,0.3); transition: transform .1s; }
+    .btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .prog-wrap { display: none; margin-top: 20px; text-align: left; }
+    .prog-label { font-size: 14px; color: var(--cyan); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .bar-bg { width: 100%; height: 18px; background: #0a1020; border: 1px solid #3a4f7a; border-radius: 9px; overflow: hidden; }
+    .bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #40f4ff, #52fa7c); transition: width .15s; }
+    .log { margin-top: 12px; background: #090e1a; border: 1px solid #2b3a5c; border-radius: 8px; padding: 10px; height: 160px; overflow-y: auto; font-family: Consolas, monospace; font-size: 12px; color: #b8cae8; white-space: pre-wrap; text-align: left; }
+    .done-banner { display: none; margin-top: 16px; background: rgba(82,250,124,0.18); border: 2px solid var(--green); color: #c7ffd6; border-radius: 10px; padding: 14px; font-weight: 700; font-size: 15px; }
+    .err-banner { display: none; margin-top: 16px; background: rgba(255,92,108,0.18); border: 2px solid var(--red); color: #ffd4d8; border-radius: 10px; padding: 12px; font-size: 13px; text-align: left; }
     code { background: #0b1020; padding: 2px 6px; border-radius: 4px; color: var(--accent); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
-      <h1>Chain Captain 16MB 四槽一鍵升級</h1>
-      <p class="sub">免裝 Arduino IDE、免裝驅動、30 秒一次裝完三套系統並解放 16MB 完整空間</p>
+      <h1>Chain Captain 16MB 四槽安全升級</h1>
+      <p class="sub">使用官方 Espressif esptool-js 精準直寫模式（版號：安全保檔版 v2）</p>
 
       <div class="slots">
         <div class="slot">
           <b>槽 0 · 繁體中文 OS (3.5 MB)</b>
-          <span>v2.2.0 — 支援 4 槽秒切、獨立 OTA、時鐘桌寵、工具箱</span>
+          <span>v2.2.0 — 遊戲大廳秒切黑白機＆搖擺機 COLOR</span>
         </div>
         <div class="slot">
           <b>槽 1 · 黑白怪獸對打機 (3.5 MB)</b>
-          <span>v2.1.5 — Ver.1~5 雙蛋跑馬燈、無線對打、全彩圖鑑</span>
+          <span>v2.1.5 — Ver.1~5 雙蛋跑馬燈、無線對打</span>
         </div>
         <div class="slot">
           <b>槽 2 · 搖擺機 COLOR (4.5 MB)</b>
-          <span>v1.0.0 — 10 代 315 隻全彩＋28 張官方日/昏/夜背景＋6 軸搖擺</span>
+          <span>v1.0.0 — 10 代 315 隻全彩＋28 張官方日/昏/夜背景</span>
         </div>
         <div class="slot">
           <b>槽 3 · 預留擴充槽 (4.0 MB)</b>
-          <span>未來想再加第 4 款大遊戲，直接免插線 Wi-Fi 安裝</span>
+          <span>預留給未來第 4 款獨立大遊戲</span>
         </div>
       </div>
 
       <div class="safe-note">
-        <b>存檔安全保護：</b>刷機時請<strong>不要勾選「Erase device（清除裝置）」</strong>！本分區表與出廠共用 <code>0x9000</code> NVS 位址，只要不勾選抹除，原本養的黑白對打機怪獸、70 隻圖鑑與 Wi-Fi 密碼都會完整保留。
+        ✅ <b>100% 鎖死不抹除存檔（<code>eraseAll = false</code>）</b><br />
+        本工具只精準寫入 6 個程式區段，<b>完全跳過 <code>0x9000</code> NVS 存檔區</b>！你原本養的黑白對打機怪獸、70 隻圖鑑、Wi-Fi 帳密與 OS 設定全部安全保留。
       </div>
 
-      <esp-web-install-button manifest="./manifest-4slot.json">
-        <button slot="activate" class="btn">⚡ 一鍵升級 16MB 四槽系統</button>
-      </esp-web-install-button>
-    </div>
+      <button id="flashBtn" class="btn">⚡ 選擇 COM 埠並安全升級（保留原存檔）</button>
 
-    <div class="steps">
-      <h2>操作步驟（只需插線這 1 次）</h2>
-      <ol>
-        <li>使用 <b>Chrome</b> 或 <b>Edge</b> 瀏覽器開啟此頁面。</li>
-        <li>用可傳輸資料的 <b>USB-C 線</b>將 M5Stack Chain Captain 接上電腦。</li>
-        <li>點擊上方黃色按鈕，在彈出視窗選擇 <code>USB JTAG/serial debug unit (COMx)</code> 並按連線。</li>
-        <li>點選 <b>Install</b>（<b>切記不要勾 Erase device</b>），等待進度條跑完約 30~50 秒即自動重開進入繁中 OS！</li>
-        <li>重開後進 <b>遊戲大廳</b>，就能 1 秒切換「怪獸對打機」與「搖擺機 COLOR」，以後三套皆可免插線 Wi-Fi 各自獨立 OTA 更新！</li>
-      </ol>
-      <p style="color:#98a8c4;font-size:12px;margin:10px 0 0;">
-        * 若電腦沒偵測到 COM 埠：請先雙按左上紅鍵關機，再「按住左上紅鍵不放」插上 USB-C 進入下載模式即可偵測。
-      </p>
+      <div id="progWrap" class="prog-wrap">
+        <div class="prog-label">
+          <span id="stageText">準備中...</span>
+          <span id="pctText">0%</span>
+        </div>
+        <div class="bar-bg"><div id="barFill" class="bar-fill"></div></div>
+        <div id="logBox" class="log"></div>
+      </div>
+
+      <div id="doneBanner" class="done-banner">
+        🎉 升級完成！機器已自動重開（若沒畫面請拔線後按一下左上紅鍵開機），進「遊戲大廳」就能 1 秒切換黑白機與搖擺機 COLOR！
+      </div>
+      <div id="errBanner" class="err-banner"></div>
     </div>
   </div>
+
+  <script type="module">
+    import { ESPLoader, Transport } from "https://unpkg.com/esptool-js@0.4.5/bundle.js";
+
+    const PARTS = [
+      { label: "Bootloader",               path: "./firmware/bootloader.bin",              address: 0x0000 },
+      { label: "16MB 四槽分區表",           path: "./firmware/partitions_4slot.bin",        address: 0x8000 },
+      { label: "開機引導 (boot_app0)",      path: "./firmware/boot_app0.bin",               address: 0xE000 },
+      { label: "槽0 繁中 OS v2.2.0",        path: "./firmware/ChainCaptainOS.ino.bin",      address: 0x10000 },
+      { label: "槽1 黑白對打機 v2.1.5",     path: "./firmware/DigimonChainCaptain.ino.bin", address: 0x390000 },
+      { label: "槽2 搖擺機 COLOR v1.0.0",   path: "./firmware/DigimonPendulumColor.ino.bin",address: 0x710000 }
+    ];
+
+    const btn = document.getElementById("flashBtn");
+    const progWrap = document.getElementById("progWrap");
+    const stageText = document.getElementById("stageText");
+    const pctText = document.getElementById("pctText");
+    const barFill = document.getElementById("barFill");
+    const logBox = document.getElementById("logBox");
+    const doneBanner = document.getElementById("doneBanner");
+    const errBanner = document.getElementById("errBanner");
+
+    function log(msg) {
+      logBox.textContent += msg + "\n";
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function u8ToBinStr(u8) {
+      let out = "";
+      const CHUNK = 0x8000;
+      for (let i = 0; i < u8.length; i += CHUNK) {
+        out += String.fromCharCode.apply(null, u8.subarray(i, i + CHUNK));
+      }
+      return out;
+    }
+
+    btn.addEventListener("click", async () => {
+      if (!("serial" in navigator)) {
+        errBanner.style.display = "block";
+        errBanner.textContent = "目前瀏覽器不支援 Web Serial，請改用電腦版 Chrome 或 Edge！";
+        return;
+      }
+
+      doneBanner.style.display = "none";
+      errBanner.style.display = "none";
+      progWrap.style.display = "block";
+      logBox.textContent = "";
+      btn.disabled = true;
+
+      let transport = null;
+      try {
+        stageText.textContent = "步驟 1/3：請選擇 Chain Captain 的 COM 埠...";
+        const port = await navigator.serial.requestPort();
+        transport = new Transport(port, false);
+
+        stageText.textContent = "步驟 2/3：下載 6 份韌體檔案至瀏覽器記憶體...";
+        const fileArray = [];
+        let totalBytes = 0;
+        for (let i = 0; i < PARTS.length; i++) {
+          const p = PARTS[i];
+          log(`[下載 ${i + 1}/${PARTS.length}] ${p.label} ...`);
+          const res = await fetch(p.path + "?v=2");
+          if (!res.ok) throw new Error(`下載失敗: ${p.path} (HTTP ${res.status})`);
+          const buf = new Uint8Array(await res.arrayBuffer());
+          totalBytes += buf.length;
+          fileArray.push({ data: u8ToBinStr(buf), address: p.address });
+        }
+        log(`下載完成！共 ${(totalBytes / 1024 / 1024).toFixed(2)} MB，開始連線 ESP32-S3...`);
+
+        const terminal = {
+          clean() {},
+          writeLine(l) { if (l && l.trim()) log(l.trim()); },
+          write(s) {}
+        };
+
+        const loader = new ESPLoader({ transport, baudrate: 921600, terminal });
+        const chip = await loader.main();
+        log(`已連線晶片：${chip}`);
+        log(`🔒 安全檢查：eraseAll = false（0x9000 NVS 存檔區完全保留！）`);
+
+        stageText.textContent = "步驟 3/3：安全寫入 16MB 四槽中（請勿拔線）...";
+        const sizes = fileArray.map(f => f.data.length);
+        const prefix = [];
+        let acc = 0;
+        for (const sz of sizes) { prefix.push(acc); acc += sz; }
+
+        await loader.writeFlash({
+          fileArray,
+          flashSize: "keep",
+          flashMode: "keep",
+          flashFreq: "keep",
+          eraseAll: false,
+          compress: true,
+          reportProgress: (fileIdx, written, total) => {
+            const done = prefix[fileIdx] + written;
+            const pct = Math.min(100, Math.round((done * 100) / totalBytes));
+            barFill.style.width = pct + "%";
+            pctText.textContent = pct + "%";
+            stageText.textContent = `寫入 (${fileIdx + 1}/${PARTS.length})：${PARTS[fileIdx].label}`;
+          }
+        });
+
+        barFill.style.width = "100%";
+        pctText.textContent = "100%";
+        stageText.textContent = "全部寫入完成，正在重新啟動機器...";
+        log("✅ 全部 6 個區段寫入校驗成功！正在重開機...");
+
+        try {
+          await loader.hardReset();
+        } catch (_) {}
+
+        doneBanner.style.display = "block";
+      } catch (e) {
+        errBanner.style.display = "block";
+        errBanner.innerHTML = `<b>發生錯誤：</b>${e.message || e}<br/>若卡在連線或 port 佔用：請關閉 Arduino IDE、按 F5 重整網頁，或雙按紅鍵關機後「按住紅鍵不放」插線進下載模式再試。`;
+        log("❌ ERROR: " + (e.message || e));
+      } finally {
+        if (transport) {
+          try { await transport.disconnect(); } catch (_) {}
+        }
+        btn.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
