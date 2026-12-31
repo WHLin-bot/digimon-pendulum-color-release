@@ -1,0 +1,18 @@
+{
+  "name": "Chain Captain 16MB 四槽整合系統 (OS + 黑白機 + 搖擺機 COLOR)",
+  "version": "OS 2.2.0 / V-Pet 2.1.5 / Pendulum COLOR 1.0.0",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        { "path": "firmware/bootloader.bin",             "offset": 0 },
+        { "path": "firmware/partitions_4slot.bin",       "offset": 32768 },
+        { "path": "firmware/boot_app0.bin",              "offset": 57344 },
+        { "path": "firmware/ChainCaptainOS.ino.bin",     "offset": 65536 },
+        { "path": "firmware/DigimonChainCaptain.ino.bin","offset": 3735552 },
+        { "path": "firmware/DigimonPendulumColor.ino.bin","offset": 7405568 }
+      ]
+    }
+  ]
+}

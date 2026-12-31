@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chain Captain 16MB 四槽一鍵升級（繁中 OS + 黑白機 + 搖擺機 COLOR）</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root { --bg: #0f1526; --card: #182238; --accent: #ffd400; --cyan: #40f4ff; --green: #52fa7c; --text: #eef4ff; --muted: #98a8c4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); padding: 24px 16px 48px; }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .hero { background: var(--card); border: 2px solid var(--cyan); border-radius: 14px; padding: 24px; text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+    h1 { margin: 0 0 8px; font-size: 24px; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+    .slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0 22px; text-align: left; }
+    .slot { background: #10182b; border: 1px solid #35476e; border-radius: 10px; padding: 12px; }
+    .slot b { color: var(--cyan); display: block; margin-bottom: 4px; font-size: 14px; }
+    .slot span { font-size: 12px; color: var(--muted); }
+    .safe-note { background: rgba(82, 250, 124, 0.12); border: 1px solid var(--green); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #c7ffd6; margin: 16px 0 22px; text-align: left; line-height: 1.6; }
+    esp-web-install-button { --esp-tools-button-color: #ffd400; --esp-tools-button-text-color: #0f1526; }
+    .btn { background: var(--accent); color: #0f1526; border: none; border-radius: 10px; padding: 14px 28px; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 16px rgba(255,212,0,0.3); }
+    .btn:hover { filter: brightness(1.06); }
+    .steps { background: var(--card); border: 1px solid #2c3b5e; border-radius: 12px; padding: 18px 20px; margin-top: 18px; font-size: 14px; line-height: 1.75; }
+    .steps h2 { margin: 0 0 8px; font-size: 16px; color: var(--cyan); }
+    ol { margin: 0; padding-left: 20px; }
+    code { background: #0b1020; padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Chain Captain 16MB 四槽一鍵升級</h1>
+      <p class="sub">免裝 Arduino IDE、免裝驅動、30 秒一次裝完三套系統並解放 16MB 完整空間</p>
+
+      <div class="slots">
+        <div class="slot">
+          <b>槽 0 · 繁體中文 OS (3.5 MB)</b>
+          <span>v2.2.0 — 支援 4 槽秒切、獨立 OTA、時鐘桌寵、工具箱</span>
+        </div>
+        <div class="slot">
+          <b>槽 1 · 黑白怪獸對打機 (3.5 MB)</b>
+          <span>v2.1.5 — Ver.1~5 雙蛋跑馬燈、無線對打、全彩圖鑑</span>
+        </div>
+        <div class="slot">
+          <b>槽 2 · 搖擺機 COLOR (4.5 MB)</b>
+          <span>v1.0.0 — 10 代 315 隻全彩＋28 張官方日/昏/夜背景＋6 軸搖擺</span>
+        </div>
+        <div class="slot">
+          <b>槽 3 · 預留擴充槽 (4.0 MB)</b>
+          <span>未來想再加第 4 款大遊戲，直接免插線 Wi-Fi 安裝</span>
+        </div>
+      </div>
+
+      <div class="safe-note">
+        <b>存檔安全保護：</b>刷機時請<strong>不要勾選「Erase device（清除裝置）」</strong>！本分區表與出廠共用 <code>0x9000</code> NVS 位址，只要不勾選抹除，原本養的黑白對打機怪獸、70 隻圖鑑與 Wi-Fi 密碼都會完整保留。
+      </div>
+
+      <esp-web-install-button manifest="./manifest-4slot.json">
+        <button slot="activate" class="btn">⚡ 一鍵升級 16MB 四槽系統</button>
+      </esp-web-install-button>
+    </div>
+
+    <div class="steps">
+      <h2>操作步驟（只需插線這 1 次）</h2>
+      <ol>
+        <li>使用 <b>Chrome</b> 或 <b>Edge</b> 瀏覽器開啟此頁面。</li>
+        <li>用可傳輸資料的 <b>USB-C 線</b>將 M5Stack Chain Captain 接上電腦。</li>
+        <li>點擊上方黃色按鈕，在彈出視窗選擇 <code>USB JTAG/serial debug unit (COMx)</code> 並按連線。</li>
+        <li>點選 <b>Install</b>（<b>切記不要勾 Erase device</b>），等待進度條跑完約 30~50 秒即自動重開進入繁中 OS！</li>
+        <li>重開後進 <b>遊戲大廳</b>，就能 1 秒切換「怪獸對打機」與「搖擺機 COLOR」，以後三套皆可免插線 Wi-Fi 各自獨立 OTA 更新！</li>
+      </ol>
+      <p style="color:#98a8c4;font-size:12px;margin:10px 0 0;">
+        * 若電腦沒偵測到 COM 埠：請先雙按左上紅鍵關機，再「按住左上紅鍵不放」插上 USB-C 進入下載模式即可偵測。
+      </p>
+    </div>
+  </div>
+</body>
+</html>
