@@ -47,7 +47,7 @@
         </div>
         <div class="slot">
           <b>槽 2 · 搖擺機 COLOR (4.5 MB)</b>
-          <span>v1.2.1 — 萬代原版 16 顆點陣攻擊＋滿版 8 圖示＋三色搖擺＋Cut-in 圖鑑</span>
+          <span>v1.2.2 — 親手精修 1:1 真機 8 圖示＋校正 16 顆原版點陣子彈＋Cut-in 圖鑑</span>
         </div>
         <div class="slot">
           <b>槽 3 · 預留擴充槽 (4.0 MB)</b>
@@ -87,7 +87,7 @@
       { label: "開機引導 (boot_app0)",      path: "./firmware/boot_app0.bin",               address: 0xE000 },
       { label: "槽0 繁中 OS v2.2.0",        path: "./firmware/ChainCaptainOS.ino.bin",      address: 0x10000 },
       { label: "槽1 黑白對打機 v2.1.5",     path: "./firmware/DigimonChainCaptain.ino.bin", address: 0x390000 },
-      { label: "槽2 搖擺機 COLOR v1.2.1",   path: "./firmware/DigimonPendulumColor.ino.bin",address: 0x710000 }
+      { label: "槽2 搖擺機 COLOR v1.2.2",   path: "./firmware/DigimonPendulumColor.ino.bin",address: 0x710000 }
     ];
 
     const btn = document.getElementById("flashBtn");
@@ -138,7 +138,7 @@
         for (let i = 0; i < PARTS.length; i++) {
           const p = PARTS[i];
           log(`[下載 ${i + 1}/${PARTS.length}] ${p.label} ...`);
-          const res = await fetch(p.path + "?v=7");
+          const res = await fetch(p.path + "?v=8");
           if (!res.ok) throw new Error(`下載失敗: ${p.path} (HTTP ${res.status})`);
           const buf = new Uint8Array(await res.arrayBuffer());
           totalBytes += buf.length;
